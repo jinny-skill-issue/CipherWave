@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cipherwave"
+version = "1.0.0"
+description = "Keyed encryption and decryption of signal frequencies, tested against SIGINT-style attacks"
+authors = [{ name = "Um Lyrithyreach" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "cryptography>=41", "soundfile>=0.12",
+                "matplotlib>=3.7", "PyQt6>=6.5", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+audio = ["sounddevice>=0.4"]
+test = ["pytest>=7"]
+
+[project.scripts]
+cipherwave = "cipherwave.cli:main"
+
+[tool.setuptools]
+packages = ["cipherwave"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
