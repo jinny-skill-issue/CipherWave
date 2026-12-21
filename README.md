@@ -1,7 +1,7 @@
 # CipherWave Intelligence
 
 **Keyed encryption and decryption of signal frequencies, tested against SIGINT-style attacks.**
-Cryptography course project — Um Lyrithyreach, Cambodia Academy of Digital Technology (CADT), 2026.
+Cryptography course project — Born Sokheang, Cambodia Academy of Digital Technology (CADT), 2026.
 
 CipherWave takes a signal (for example a voice recording), moves it into the frequency domain, and
 scrambles the frequencies with a secret key in three layers:
@@ -40,7 +40,7 @@ and an optional **Isolation Forest detector** flags unusual signals such as jamm
 ## Installation / setup (Fedora)
 
 ```bash
-git clone https://github.com/UmLyrithyreach/cipherwave.git
+git clone https://github.com/jinny-skill-issue/cipherwave.git
 cd cipherwave
 python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
 sudo dnf install python3-pip portaudio espeak-ng      # portaudio: mic/speaker, espeak-ng: test speech
