@@ -17,7 +17,7 @@ Every hop, shuffle and phase value comes from an **AES-256-CTR keystream**. Keys
 A built-in **SIGINT interceptor** attacks the system with frequency analysis and known-plaintext attacks,
 and an optional **Isolation Forest detector** flags unusual signals such as jamming tones.
 
-* **Repository:** https://github.com/UmLyrithyreach/cipherwave  ·  final release tag: `v1.0-final`
+* **Repository:** https://github.com/jinny-skill-issue/cipherwave  ·  final release tag: `v1.0-final`
 * **Report:** `docs/CipherWave_Intelligence_Final_Report.pdf`
 * **Understand the code:** `docs/CODE_GUIDE.md`  ·  **Run the demo:** `docs/DEMO.md`
 
