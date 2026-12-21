@@ -1,0 +1,31 @@
+$ cipherwave keygen Alice --out keys/alice
+✓ identity 'Alice' saved to keys/alice/
+  share this public file: keys/alice/identity.pub
+  fingerprint: 21D8 2F8C F23C 74F1 8EE2 A20F FB66 F1D9  (check it in person)
+$ cipherwave keygen Bob --out keys/bob
+✓ identity 'Bob' saved to keys/bob/
+  share this public file: keys/bob/identity.pub
+  fingerprint: 5A8A 15AF AA86 2A88 F2FA 266F 6C05 15A0  (check it in person)
+$ cipherwave encrypt speech_00.wav --key keys/alice --to keys/bob/identity.pub --out msg.cwv --listen encrypted.wav
+✓ encrypted 4.1 s of audio for 'Bob' -> msg.cwv (262,381 bytes)
+  listening copy of the encrypted signal -> encrypted.wav
+$ cipherwave inspect msg.cwv
+mode         : full
+sample rate  : 16000 Hz
+duration     : 4.09 s
+nonce        : edbe30b5e0e56b326fb3d34e85a3b974
+sender key   : 1be7dbd7df6e7146b7d7b0d7d8bad7f8...
+size         : 262,381 bytes
+$ cipherwave decrypt msg.cwv --key keys/bob --sender keys/alice/identity.pub --out decrypted.wav
+✓ signature, recipient and HMAC checks passed
+✓ decrypted 4.1 s -> decrypted.wav
+$ cipherwave decrypt tampered.cwv --key keys/bob --sender keys/alice/identity.pub --out x.wav
+✗ rejected: integrity check failed: file was modified or key is wrong
+$ cipherwave attack --known speech_00.wav --secret speech_01.wav --profile speech_04..11.wav
+spectral similarity to the secret recording (1.0 = fully recovered, 0.0 = nothing)
+
+scheme                            freq-analysis  known-plain  per-frame KP
+weak scrambler (fixed pattern)            0.509        1.000         0.961
+CipherWave (fresh nonce)                  0.046       -0.085         0.019
+CipherWave with NONCE REUSE               0.041       -0.060         0.958
+✗ (detect demo) jammed.wav: unusual signal at 1.00-2.00 s (4 windows) + 1 false alarm at 4.25 s

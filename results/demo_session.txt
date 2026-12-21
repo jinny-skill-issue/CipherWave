@@ -1,0 +1,41 @@
+
+STEP 1. The secret recording
+  4.6 s of audio at 16000 Hz -> demo_out/1_original.wav
+  Frequencies 0-8,000 Hz, split into 255 bins of 31.25 Hz per 32 ms frame.
+
+STEP 2. Create identities (Ed25519 for signing + X25519 for receiving)
+  Alice fingerprint: 89F6 631B 19AD 6A74 9B62 7187 C072 1979
+  Bob   fingerprint: 4C93 C8A8 C4E3 D221 AAB1 C589 6DE0 8A90
+  Eve   fingerprint: 911A 09FB 1439 11DF 6554 6D49 E2A3 A231
+
+STEP 3. Alice encrypts the frequencies for Bob
+  fresh ephemeral X25519 key -> HKDF -> AES-256-CTR keystream -> hop + shuffle + phase mask
+  file size: 297,197 bytes (signed by Alice, HMAC-SHA256 tag at the end)
+  similarity to the original: +0.007   (1 = same, 0 = unrelated)
+  what an eavesdropper records -> demo_out/2_encrypted.wav
+
+STEP 4. Eve tries to open the file
+  ✗ rejected: file is not addressed to this identity
+  forcing decryption with a random wrong key -> similarity +0.006
+  -> demo_out/3_wrong_key.wav
+
+STEP 5. Bob decrypts
+  ✓ signature  ✓ sender is Alice  ✓ addressed to Bob  ✓ HMAC
+  max error vs original: 2.7e-08  (exact)
+  -> demo_out/4_decrypted.wav
+
+STEP 6. Someone flips ONE bit in the file
+  ✗ rejected before decryption: integrity check failed: file was modified or key is wrong
+
+STEP 7. SIGINT interceptor: attack with one known recording
+  scheme                         freq-analysis  known-plain  per-frame
+  weak scrambler (fixed)                  0.29         1.00       0.76  BROKEN
+  CipherWave (fresh nonce)                0.03        -0.01      -0.00  safe
+  CipherWave, NONCE REUSED                0.03        -0.01       0.75  BROKEN
+  attacker's recovery of the weak scrambler -> demo_out/5_attack_weak.wav
+  attacker's recovery of CipherWave        -> demo_out/6_attack_cipherwave.wav
+
+STEP 8. Summary figure
+  demo_out/demo.png
+
+Done. Play the WAV files in demo_out/ in order.
